@@ -1,0 +1,17 @@
+{
+  "bonus_damage": 0,
+  "bonus_max_hp": 0,
+  "dash_upgrades": 0,
+  "drone_count": 0,
+  "drone_damage": 1,
+  "drone_weapon_idx": 0,
+  "start_wave": 1,
+  "completed_runs": 5,
+  "total_kills": 11,
+  "total_gold": 22,
+  "highest_wave": 2,
+  "owned_weapons": [
+    "standard"
+  ],
+  "equipped_weapon": "standard"
+}
