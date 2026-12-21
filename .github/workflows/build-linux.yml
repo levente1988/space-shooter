@@ -1,0 +1,26 @@
+name: Build Linux Space Shooter
+on:
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SDL and Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libsdl2-mixer-dev libsdl2-image-dev libsdl2-ttf-dev
+          python -m pip install --upgrade pip
+          pip install pygame pyinstaller
+      - name: Build Linux binary
+        run: |
+          pyinstaller --noconfirm --onedir --name SpaceShooter main.py
+          if [ -f time_stop.mp3 ]; then cp time_stop.mp3 dist/SpaceShooter/; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpaceShooter-linux-x64
+          path: dist/SpaceShooter
